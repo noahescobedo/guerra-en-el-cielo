@@ -95,6 +95,7 @@ ul.bul li b, .body b, .lead b { color: var(--brass2); font-weight: 700; }
 .tilt-r2 { rotate: 5deg; }
 
 .stamp { position: absolute; white-space: nowrap; font: 700 54px/1 var(--f-stencil); color: var(--red); border: 6px solid var(--red); padding: 10px 22px 6px; letter-spacing: .08em; text-transform: uppercase; opacity: .9; mix-blend-mode: screen; rotate: -12deg; }
+.stamp.flat { rotate: -4deg; }
 .dossier { position: absolute; background: linear-gradient(180deg, #efe5c9, #dccca4); color: #24200f; padding: 44px 50px; box-shadow: 0 22px 60px rgba(0, 0, 0, .7); }
 .dossier .h3 { color: #6b1a12; }
 .dossier .body, .dossier li { color: #24200f; }
