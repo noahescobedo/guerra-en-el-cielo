@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guerra en el cielo</title>
+<meta name="description" content="La aviación en la Primera Guerra Mundial y la Revolución rusa. Presentación de Historia, 4.º ESO.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0b09'/%3E%3Cpath d='M8 30h48v6H8zM28 14h8v38h-8zM18 48h28v5H18z' fill='%23d0a64b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=5">
+<link rel="stylesheet" href="css/deck.css?v=5">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- biplano de perfil, morro a la izquierda (viewBox 0 0 400 170) -->
+    <symbol id="sil-biplane" viewBox="0 0 400 170">
+      <ellipse cx="22" cy="72" rx="7" ry="58" opacity=".35"/>
+      <path d="M26 62 L44 56 L86 50 L336 70 L384 66 L386 78 L338 86 L86 92 L44 88 L26 82 Z"/>
+      <rect x="58" y="22" width="160" height="11" rx="5"/>
+      <rect x="70" y="95" width="140" height="10" rx="5"/>
+      <path d="M92 33 L98 95 L104 95 L98 33 Z M188 33 L182 95 L188 95 L194 33 Z M120 33 L126 52 L132 52 L126 33 Z"/>
+      <path d="M332 70 L352 26 L384 28 L386 70 Z"/>
+      <rect x="318" y="74" width="72" height="7" rx="3"/>
+      <circle cx="226" cy="50" r="10"/>
+      <path d="M86 92 L70 136 L78 136 L96 92 Z M118 92 L104 136 L112 136 L128 92 Z"/>
+      <circle cx="90" cy="140" r="17"/>
+      <path d="M380 78 L372 98 L378 98 L388 78 Z"/>
+    </symbol>
+    <!-- biplano visto desde arriba (viewBox 0 0 200 160) -->
+    <symbol id="sil-top" viewBox="0 0 200 160">
+      <rect x="6" y="36" width="188" height="28" rx="8"/>
+      <path d="M92 8 L108 8 L112 40 L106 150 L94 150 L88 40 Z"/>
+      <rect x="62" y="132" width="76" height="14" rx="5"/>
+      <rect x="70" y="2" width="60" height="5" rx="2" opacity=".5"/>
+    </symbol>
+    <!-- zepelín (viewBox 0 0 600 150) -->
+    <symbol id="sil-zep" viewBox="0 0 600 150">
+      <path d="M20 66 C60 22 160 18 300 18 C440 18 520 30 560 60 C566 66 566 74 560 80 C520 110 440 120 300 120 C160 120 60 116 20 72 Z"/>
+      <path d="M520 36 L590 10 L592 40 L540 58 Z M520 102 L590 128 L592 98 L540 82 Z"/>
+      <rect x="150" y="116" width="60" height="18" rx="6"/>
+      <rect x="380" y="116" width="54" height="16" rx="6"/>
+    </symbol>
+    <!-- helicóptero VS-300 estilizado (viewBox 0 0 300 170) -->
+    <symbol id="sil-heli" viewBox="0 0 300 170">
+      <rect x="10" y="14" width="280" height="6" rx="3"/>
+      <rect x="146" y="18" width="8" height="40"/>
+      <path d="M112 56 L188 56 L196 104 L104 104 Z"/>
+      <path d="M186 66 L284 58 L286 66 L188 80 Z"/>
+      <circle cx="286" cy="60" r="16" fill="none" stroke="currentColor" stroke-width="4"/>
+      <path d="M100 104 L110 104 L106 132 L96 132 Z M190 104 L200 104 L204 132 L194 132 Z"/>
+      <rect x="80" y="130" width="140" height="6" rx="3"/>
+    </symbol>
+    <!-- hélice vista de frente (viewBox -300 -300 600 600) -->
+    <symbol id="sil-prop" viewBox="-300 -300 600 600">
+      <path d="M-14 -290 C34 -280 36 -70 14 -26 L-14 -26 C-36 -70 -34 -280 -14 -290 Z"/>
+      <path d="M14 290 C-34 280 -36 70 -14 26 L14 26 C36 70 34 280 14 290 Z"/>
+      <circle r="44"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div id="slides">
+
+    <!-- 1 · PORTADA -->
+    <section class="slide sky-night active" id="s-cover" data-fx="flak dogfight">
+      <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+      <div id="dogs"></div>
+      <div class="title-wrap">
+        <div class="kicker a" data-from="top">Historia · 4.º ESO</div>
+        <div class="mega a" data-from="zoom">GUERRA EN EL <span class="red">CIELO</span></div>
+        <div class="sub a" data-from="bottom">La aviación en la Primera Guerra Mundial y la Revolución rusa</div>
+        <div class="dates a" data-from="fade">1914 · 1917 · 1918</div>
+      </div>
+      <svg class="skyline" viewBox="0 0 1920 170" preserveAspectRatio="none">
+        <path d="M0 170 V120 L60 118 L70 96 L120 96 L128 120 L210 122 L222 70 L232 70 L236 40 L242 70 L254 70 L262 124 L340 126 L352 104 L420 104 L430 126 L520 128 L540 92 L560 92 L566 60 L574 92 L600 92 L612 128 L700 130 L730 118 L760 130 L840 132 L850 110 L900 110 L908 132 L1000 134 L1016 100 L1040 100 L1048 78 L1060 100 L1080 100 L1092 134 L1180 134 L1196 112 L1250 112 L1262 134 L1340 136 L1360 86 L1376 86 L1382 52 L1390 86 L1410 86 L1424 136 L1500 136 L1520 118 L1580 118 L1592 138 L1680 138 L1700 106 L1760 106 L1770 138 L1840 140 L1860 122 L1920 122 V170 Z"/>
+        <path d="M0 160 H1920" stroke="#040403" stroke-width="2"/>
+      </svg>
+      <div class="ground"></div>
+    </section>
+
+    <!-- 2 · PLAN DE VUELO -->
+    <section class="slide t-steel" id="s-plan" data-tr="smoke">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Plan de vuelo</div>
+        <div class="h2 a" data-from="left" style="margin-top:26px">10 misiones</div>
+      </div>
+      <div class="missions">
+        <div class="mission a" data-goto="s-birth"><span class="n">01</span><span class="t">El nacimiento de la aviación militar</span></div>
+        <div class="mission a" data-goto="s-usa"><span class="n">06</span><span class="t">Estados Unidos y otras potencias</span></div>
+        <div class="mission a" data-goto="s-recon"><span class="n">02</span><span class="t">Reconocimiento, combate y bombardeos</span></div>
+        <div class="mission a" data-goto="s-russia"><span class="n">07</span><span class="t">La aviación del Imperio ruso</span></div>
+        <div class="mission a" data-goto="s-uk"><span class="n">03</span><span class="t">Los Aliados: Reino Unido y Francia</span></div>
+        <div class="mission a" data-goto="s-revolution"><span class="n">08</span><span class="t">La aviación rusa durante la Revolución</span></div>
+        <div class="mission a" data-goto="s-de"><span class="n">04</span><span class="t">Alemania: aviones y pilotos</span></div>
+        <div class="mission a" data-goto="s-consequences"><span class="n">09</span><span class="t">Consecuencias y la trayectoria de Ígor Sikorski</span></div>
+        <div class="mission special a" data-goto="s-baron"><span class="n">05</span><span class="t">El Barón Rojo</span></div>
+        <div class="mission a" data-goto="s-conclusion"><span class="n">10</span><span class="t">Conclusión: aviación e historia</span></div>
+      </div>
+    </section>
+
+    <!-- 3 · GANCHO: LA FRASE DE FOCH -->
+    <section class="slide sky-night" id="s-hook" data-tr="burn" data-fx="embers">
+      <div class="bg photo-bg" style="background-image:url(img/foch.jpg);background-position:right 20% center;background-size:auto 100%"></div>
+      <div class="bg shade-l"></div>
+      <div class="pad">
+        <div class="kicker a" data-from="left">Una predicción famosa</div>
+        <div class="a" data-from="zoom" style="position:absolute;left:0;top:120px;width:1200px;font:700 92px/1.04 var(--f-head);text-transform:uppercase;color:var(--text)">«La aviación es un buen deporte, pero para el ejército <span class="red">no sirve para nada</span>»</div>
+        <div class="cite a" data-from="bottom" style="position:absolute;left:0;top:560px;width:1100px;font-size:30px">Frase atribuida al general francés Ferdinand Foch, hacia 1910</div>
+        <div class="lead a" data-step="1" data-from="bottom" style="position:absolute;left:0;top:700px;width:1150px">En 1918, ese mismo Foch dirigía a todos los ejércitos aliados… y miles de aviones ya decidían batallas.</div>
+      </div>
+    </section>
+
+    <!-- 4 · MISIÓN 01: NACIMIENTO -->
+    <section class="slide t-paper" id="s-birth" data-tr="flyby" data-dir="left">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 01 · Introducción</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px;width:1000px">El nacimiento de la aviación militar</div>
+      </div>
+      <figure class="photo tilt-r a" data-from="top" style="left:1180px;top:70px;width:560px;height:360px"><img src="img/wright.jpg" alt="Primer vuelo de los hermanos Wright en 1903"><figcaption>Kitty Hawk, 1903: el primer vuelo</figcaption></figure>
+      <div class="tline a" data-from="left"></div>
+      <div class="tl-item a" data-from="bottom" style="left:110px"><div class="yr">1903</div><div class="dot"></div><div class="txt">Los hermanos <b>Wright</b> vuelan <b>12 segundos</b> en Estados Unidos.</div></div>
+      <div class="tl-item a" data-from="bottom" style="left:530px"><div class="yr">1909</div><div class="dot"></div><div class="txt"><b>Blériot</b> cruza el canal de la Mancha en unos 37 minutos.</div></div>
+      <div class="tl-item a" data-from="bottom" style="left:950px"><div class="yr">1911</div><div class="dot"></div><div class="txt">Primer bombardeo aéreo: el italiano <b>Giulio Gavotti</b> lanza 4 granadas en Libia.</div></div>
+      <div class="tl-item a" data-from="bottom" style="left:1370px"><div class="yr">1914</div><div class="dot"></div><div class="txt">Estalla la guerra. Los aviones son <b>pocos, lentos y frágiles</b>.</div></div>
+      <div class="lead a" data-from="fade" style="position:absolute;left:110px;top:930px;width:1700px;color:var(--brass2)">Al principio nadie sabía para qué usarlos. La guerra se encargó de enseñarlo.</div>
+    </section>
+
+    <!-- 5 · CIFRAS 1914-1918 -->
+    <section class="slide t-steel" id="s-numbers" data-tr="blast" data-fx="smoke">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 01 · 1914 → 1918</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Una carrera industrial</div>
+      </div>
+      <div class="a" data-from="left" style="position:absolute;left:110px;top:330px;width:820px">
+        <div class="h3">Aviones militares en agosto de 1914</div>
+        <div class="bars" id="bars14" style="position:relative;margin-top:28px;width:820px">
+          <div class="barrow" data-v="232" data-max="250"><span class="lab">Alemania</span><span class="track"><span class="fill"></span></span><span class="val">≈ 230</span></div>
+          <div class="barrow" data-v="226" data-max="250"><span class="lab">Rusia</span><span class="track"><span class="fill"></span></span><span class="val">≈ 225</span></div>
+          <div class="barrow" data-v="120" data-max="250"><span class="lab">Francia</span><span class="track"><span class="fill"></span></span><span class="val">≈ 120</span></div>
+          <div class="barrow" data-v="113" data-max="250"><span class="lab">Reino Unido</span><span class="track"><span class="fill"></span></span><span class="val">≈ 110</span></div>
+          <div class="barrow" data-v="36" data-max="250"><span class="lab">Austria-Hungría</span><span class="track"><span class="fill"></span></span><span class="val">≈ 35</span></div>
+        </div>
+        <div class="lead" style="margin-top:34px">Menos de <b>1000 aviones</b> entre todas las potencias.</div>
+      </div>
+      <div class="a" data-step="1" data-from="right" style="position:absolute;left:1010px;top:330px;width:800px">
+        <div class="h3">Aviones fabricados de 1914 a 1918</div>
+        <div class="bars" id="bars18" style="position:relative;margin-top:28px;width:800px">
+          <div class="barrow hot" data-v="67987" data-max="68000"><span class="lab">Francia</span><span class="track"><span class="fill"></span></span><span class="val">68 000</span></div>
+          <div class="barrow hot" data-v="58144" data-max="68000"><span class="lab">Reino Unido</span><span class="track"><span class="fill"></span></span><span class="val">58 000</span></div>
+          <div class="barrow hot" data-v="48537" data-max="68000"><span class="lab">Alemania</span><span class="track"><span class="fill"></span></span><span class="val">48 500</span></div>
+          <div class="barrow hot" data-v="20000" data-max="68000"><span class="lab">Italia</span><span class="track"><span class="fill"></span></span><span class="val">20 000</span></div>
+          <div class="barrow hot" data-v="15000" data-max="68000"><span class="lab">EE. UU.</span><span class="track"><span class="fill"></span></span><span class="val">15 000</span></div>
+          <div class="barrow hot" data-v="4700" data-max="68000"><span class="lab">Rusia</span><span class="track"><span class="fill"></span></span><span class="val">4700</span></div>
+        </div>
+        <div class="lead" style="margin-top:34px">Rusia empezó entre los primeros… y <b>terminó a la cola</b>.</div>
+      </div>
+      <div class="stamp a" data-step="1" data-from="zoom" style="left:1480px;top:150px;font-size:60px">+200 000</div>
+      <div class="cite a" data-from="fade" style="position:absolute;left:110px;bottom:46px">Cifras aproximadas: cambian según la fuente y lo que cuente cada una.</div>
+    </section>
+
+    <!-- 6 · MISIÓN 02: RECONOCIMIENTO -->
+    <section class="slide t-steel" id="s-recon" data-tr="scope">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 02 · Reconocimiento</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Los ojos del ejército</div>
+      </div>
+      <ul class="bul" style="position:absolute;left:110px;top:330px;width:900px">
+        <li class="a" data-from="left">Su primera misión fue <b>vigilar</b>: localizar tropas, trincheras y cañones.</li>
+        <li class="a" data-from="left"><b>Batalla del Marne (1914):</b> pilotos franceses y británicos ven girar al ejército alemán de Von Kluck. El contraataque salva París.</li>
+        <li class="a" data-from="left"><b>Fotografía aérea</b> para dibujar mapas de las trincheras.</li>
+        <li class="a" data-from="left">Guiaban a la <b>artillería</b> por radio: el avión indicaba dónde caían los proyectiles.</li>
+      </ul>
+      <figure class="photo plain a" data-from="zoom" style="left:1090px;top:250px;width:720px;height:640px"><img src="img/trench.jpg" alt="Fotografía aérea de trincheras"><figcaption>Fotografía aérea de trincheras</figcaption></figure>
+      <svg class="a" data-from="fade" viewBox="0 0 720 588" style="position:absolute;left:1104px;top:264px;width:692px;height:572px;pointer-events:none">
+        <g fill="none" stroke="#e8d9a8" stroke-width="3" opacity=".85">
+          <path d="M20 70 V20 H70 M650 20 H700 V70 M700 518 V568 H650 M70 568 H20 V518"/>
+          <circle cx="360" cy="294" r="70" stroke-dasharray="10 8"/>
+          <path d="M360 194 V250 M360 338 V394 M260 294 H316 M404 294 H460"/>
+        </g>
+        <text x="30" y="555" fill="#e8d9a8" font-family="Special Elite, monospace" font-size="22">ALT 2400 M · OBJETIVO LOCALIZADO</text>
+      </svg>
+      <div class="stamp a" data-from="zoom" style="left:130px;top:880px;font-size:44px;rotate:-4deg">Quien ve primero, golpea primero</div>
+    </section>
+
+    <!-- 7 · MISIÓN 02: COMBATE AÉREO -->
+    <section class="slide sky-night" id="s-combat" data-tr="strafe">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 02 · Combate aéreo</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Duelo en el cielo</div>
+      </div>
+      <ul class="bul" style="position:absolute;left:110px;top:320px;width:960px;gap:18px">
+        <li class="a" data-from="left">1914: los pilotos se disparan con <b>pistolas y fusiles</b>.</li>
+        <li class="a" data-from="left"><b>5 de octubre de 1914:</b> primer derribo con ametralladora (los franceses Frantz y Quénault).</li>
+        <li class="a" data-from="left"><b>1915:</b> Roland Garros protege su hélice con placas de acero.</li>
+        <li class="a" data-from="left"><b>1915:</b> Fokker crea el <b>sincronizador</b>: la ametralladora dispara entre las palas. Empieza el «Azote Fokker».</li>
+        <li class="a" data-from="left">Nacen los <b>ases</b>: pilotos con 5 o más derribos.</li>
+      </ul>
+      <div class="syncbox a" data-from="flip" style="left:1150px;top:250px;width:660px;height:660px">
+        <canvas id="synccv" width="660" height="660"></canvas>
+        <div class="cap" id="synccap">Sin protección: las balas destrozan la hélice</div>
+      </div>
+    </section>
+
+    <!-- 8 · MISIÓN 02: BOMBARDEOS -->
+    <section class="slide t-steel" id="s-bomb" data-tr="drop" data-fx="flak">
+      <div class="map" id="map-bomb" data-map="europe" data-focus="londres,nordholz,gante,paris,berlin" data-region="1000,170,860,800" data-cities="londres,nordholz,gante,paris,berlin" data-left="londres" data-routes="zeppelin,gotha"></div>
+      <div class="bg" style="background:linear-gradient(90deg,rgba(8,9,8,.95) 0%,rgba(8,9,8,.8) 45%,rgba(8,9,8,0) 70%)"></div>
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 02 · Bombardeos</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Muerte desde arriba</div>
+      </div>
+      <ul class="bul" style="position:absolute;left:110px;top:320px;width:900px">
+        <li class="a" data-from="left"><b>Zepelines:</b> enormes dirigibles alemanes. Atacaron Inglaterra 52 veces y mataron a 556 personas.</li>
+        <li class="a" data-from="left"><b>13 de junio de 1917:</b> bombarderos Gotha atacan Londres a plena luz del día: 162 muertos, entre ellos 18 niños de una escuela.</li>
+        <li class="a" data-from="left">Por primera vez, la <b>población civil</b> se convierte en objetivo: el frente llega a casa.</li>
+      </ul>
+      <svg class="a" data-from="farright" viewBox="0 0 600 150" style="position:absolute;left:1240px;top:110px;width:560px;filter:drop-shadow(0 0 18px rgba(255,240,200,.35))"><use href="#sil-zep" fill="#3b3c38" stroke="#a99f6f" stroke-width="3"/></svg>
+      <div class="stamp a" data-from="zoom" style="left:1120px;top:900px">Bombardeo estratégico</div>
+    </section>
+
+    <!-- 9 · MISIÓN 03: REINO UNIDO -->
+    <section class="slide t-steel" id="s-uk" data-tr="flyby" data-dir="right">
+      <div class="bg photo-bg shade-r" style="background-image:url(img/camel.jpg)"></div>
+      <div class="pad">
+        <div class="kicker a" data-from="right" style="position:absolute;right:0">Misión 03 · Los Aliados</div>
+        <div class="h2 a" data-from="right" style="position:absolute;right:0;top:56px;text-align:right">Reino Unido:<br>nace la RAF</div>
+      </div>
+      <ul class="bul" style="position:absolute;left:880px;top:360px;width:930px">
+        <li class="a" data-from="right"><b>1 de abril de 1918:</b> el cuerpo aéreo del Ejército (RFC) y el de la Marina (RNAS) se unen en la <b>Royal Air Force</b>, la primera fuerza aérea independiente del mundo.</li>
+        <li class="a" data-from="right"><b>Sopwith Camel:</b> difícil de pilotar, pero el caza aliado con más victorias: 1294.</li>
+        <li class="a" data-from="right"><b>«Abril Sangriento» (1917):</b> unos 245 aviones británicos perdidos frente a solo 66 alemanes.</li>
+        <li class="a" data-from="right">Al acabar la guerra, la RAF tenía <b>más de 20 000 aviones</b>.</li>
+      </ul>
+      <div class="chip a" data-from="left" style="position:absolute;left:110px;top:930px">Sopwith Camel · 5490 fabricados</div>
+    </section>
+
+    <!-- 10 · MISIÓN 03: FRANCIA -->
+    <section class="slide t-paper" id="s-fr" data-tr="spin">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 03 · Los Aliados</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Francia: la fábrica del cielo</div>
+      </div>
+      <ul class="bul" style="position:absolute;left:110px;top:330px;width:980px">
+        <li class="a" data-from="left">Fue el <b>mayor fabricante</b> de la guerra: unos 68 000 aviones.</li>
+        <li class="a" data-from="left"><b>Nieuport 11 y 17:</b> pequeños y ágiles, frenaron el «Azote Fokker» en 1916.</li>
+        <li class="a" data-from="left"><b>SPAD XIII:</b> rápido (unos 218 km/h) y robusto. Se fabricaron más de 8000.</li>
+        <li class="a" data-from="left">En 1918, <b>todos</b> los cazas de un solo asiento del frente francés eran SPAD XIII.</li>
+        <li class="a" data-from="left">Sus mejores pilotos formaron el grupo de <b>«Las Cigüeñas»</b>.</li>
+      </ul>
+      <figure class="photo tilt-r a" data-from="right" style="left:1200px;top:290px;width:610px;height:380px"><img src="img/spad.jpg" alt="Caza SPAD XIII"><figcaption>SPAD XIII, el caza estrella de 1918</figcaption></figure>
+      <figure class="photo tilt-l a" data-from="bottom" style="left:1220px;top:720px;width:270px;height:300px"><img src="img/fonck.jpg" alt="René Fonck"><figcaption>René Fonck</figcaption></figure>
+      <figure class="photo tilt-r2 a" data-from="bottom" style="left:1530px;top:710px;width:270px;height:300px"><img src="img/guynemer.jpg" alt="Georges Guynemer"><figcaption>Georges Guynemer</figcaption></figure>
+    </section>
+
+    <!-- 11 · MISIÓN 03: MARCADOR DE ASES ALIADOS -->
+    <section class="slide sky-night" id="s-aces" data-tr="shatter" data-fx="embers">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 03 · Ases aliados</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">El marcador</div>
+      </div>
+      <div style="position:absolute;left:110px;top:300px;width:1700px;display:grid;gap:26px">
+        <div class="ace-row a" data-from="left" data-n="75"><span class="face" style="background-image:url(img/fonck.jpg)"></span><span class="who">René Fonck<small>Francia · el «as de ases» aliado; sobrevivió</small></span><span class="marks"></span><span class="score">75</span></div>
+        <div class="ace-row a" data-from="left" data-n="72"><span class="face" style="background-image:url(img/bishop.jpg)"></span><span class="who">Billy Bishop<small>Canadá (Imperio británico)</small></span><span class="marks"></span><span class="score">72</span></div>
+        <div class="ace-row a" data-from="left" data-n="61"><span class="face" style="background-image:url(img/mannock.jpg)"></span><span class="who">Edward Mannock<small>Reino Unido · murió en 1918</small></span><span class="marks"></span><span class="score">61</span></div>
+        <div class="ace-row a" data-from="left" data-n="57"><span class="face" style="background-image:url(img/mccudden.jpg)"></span><span class="who">James McCudden<small>Reino Unido · murió en 1918</small></span><span class="marks"></span><span class="score">57</span></div>
+        <div class="ace-row a" data-from="left" data-n="53"><span class="face" style="background-image:url(img/guynemer.jpg)"></span><span class="who">Georges Guynemer<small>Francia · desapareció en 1917</small></span><span class="marks"></span><span class="score">53</span></div>
+      </div>
+      <div class="cite a" data-from="fade" style="position:absolute;left:110px;bottom:46px;width:1700px">Victorias confirmadas. Un «as» era el piloto con 5 o más derribos. Algunas cifras todavía se discuten.</div>
+    </section>
+
+    <!-- 12 · MISIÓN 04: ALEMANIA, AVIONES -->
+    <section class="slide t-steel" id="s-de" data-tr="blast" data-fx="smoke">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 04 · Alemania</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Los cazas del káiser</div>
+      </div>
+      <div class="cards">
+        <div class="card a"><div class="pic" style="background-image:url(img/eindecker.jpg)"></div><div class="nm">Fokker E.III</div><div class="yr">1915 · monoplano</div><div class="spec"><span>Velocidad</span><b>140 km/h</b></div><div class="spec"><span>Ametralladoras</span><b>1</b></div><div class="note">El primero con sincronizador: el «Azote Fokker».</div></div>
+        <div class="card a"><div class="pic" style="background-image:url(img/albatros.jpg)"></div><div class="nm">Albatros D.III</div><div class="yr">1917 · biplano</div><div class="spec"><span>Velocidad</span><b>175 km/h</b></div><div class="spec"><span>Ametralladoras</span><b>2</b></div><div class="note">El dueño del cielo durante el «Abril Sangriento».</div></div>
+        <div class="card a"><div class="pic" style="background-image:url(img/dr1.jpg)"></div><div class="nm">Fokker Dr.I</div><div class="yr">1917 · triplano</div><div class="spec"><span>Velocidad</span><b>185 km/h</b></div><div class="spec"><span>Ametralladoras</span><b>2</b></div><div class="note">Tres alas: subía y giraba como ninguno.</div></div>
+        <div class="card a"><div class="pic" style="background-image:url(img/dvii.jpg)"></div><div class="nm">Fokker D.VII</div><div class="yr">1918 · biplano</div><div class="spec"><span>Velocidad</span><b>200 km/h</b></div><div class="spec"><span>Ametralladoras</span><b>2</b></div><div class="note">El mejor caza alemán: el armisticio exigió entregarlo por su nombre.</div></div>
+      </div>
+      <div class="lead a" data-from="bottom" style="position:absolute;left:110px;top:935px;width:1700px">Además: <b>zepelines</b> y bombarderos <b>Gotha</b> para atacar Inglaterra.</div>
+    </section>
+
+    <!-- 13 · MISIÓN 04: PILOTOS ALEMANES -->
+    <section class="slide sky-night" id="s-depilots" data-tr="roll">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 04 · Pilotos alemanes</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Los cazadores</div>
+      </div>
+      <div class="cards" style="grid-template-columns:repeat(5,1fr);gap:26px;top:310px">
+        <div class="card a"><div class="pic" style="background-image:url(img/boelcke.jpg);height:300px;background-position:center 25%"></div><div class="nm">Oswald Boelcke</div><div class="yr">40 victorias</div><div class="note">Escribió las primeras reglas del combate aéreo. Fue el maestro del Barón Rojo.</div></div>
+        <div class="card a"><div class="pic" style="background-image:url(img/immelmann.jpg);height:300px;background-position:center 25%"></div><div class="nm">Max Immelmann</div><div class="yr">15-17 victorias</div><div class="note">«El Águila de Lille». Una maniobra lleva su nombre: el giro Immelmann.</div></div>
+        <div class="card a"><div class="pic" style="background-image:url(img/udet.jpg);height:300px;background-position:center 25%"></div><div class="nm">Ernst Udet</div><div class="yr">62 victorias</div><div class="note">El as alemán con más victorias que sobrevivió a la guerra.</div></div>
+        <div class="card a"><div class="pic" style="background-image:url(img/voss.jpg);height:300px;background-position:center 25%"></div><div class="nm">Werner Voss</div><div class="yr">48 victorias</div><div class="note">Murió en 1917 luchando él solo contra varios cazas británicos.</div></div>
+        <div class="card a"><div class="pic" style="background-image:url(img/goering.jpg);height:300px;background-position:center 25%"></div><div class="nm">Hermann Göring</div><div class="yr">22 victorias</div><div class="note">Último jefe del escuadrón del Barón Rojo y, años después, líder nazi.</div></div>
+      </div>
+    </section>
+
+    <!-- 14 · MISIÓN 05: EL BARÓN ROJO -->
+    <section class="slide t-red" id="s-baron" data-tr="redsplash" data-fx="redembers">
+      <div class="bg photo-bg" style="background-image:url(img/dr1.jpg);opacity:.35;mix-blend-mode:luminosity"></div>
+      <figure class="photo tilt-r a" data-from="right" style="left:1320px;top:300px;width:480px;height:610px"><img src="img/richthofen.jpg" alt="Manfred von Richthofen"><figcaption>Manfred von Richthofen</figcaption></figure>
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 05 · Leyenda</div>
+        <div class="h1 a" data-from="zoom" style="margin-top:26px;font-size:170px;color:#fff">El Barón <span class="red" style="color:#ff3b2f">Rojo</span></div>
+        <div class="unit a" data-from="left" style="margin-top:18px;color:var(--paper)">Manfred von Richthofen (1892-1918)</div>
+      </div>
+      <div class="a" data-from="left" style="position:absolute;left:110px;top:470px;display:flex;align-items:flex-end;gap:30px">
+        <span class="big-num count" data-to="80" style="font-size:240px;color:#ff3b2f">80</span>
+        <span class="lead" style="width:420px;padding-bottom:22px">victorias: el piloto con <b>más derribos</b> de toda la guerra</span>
+      </div>
+      <ul class="bul" style="position:absolute;left:110px;top:740px;width:1120px;gap:14px">
+        <li class="a" data-from="left">Pintó su avión de <b>rojo intenso</b>: quería que todos supieran quién era.</li>
+        <li class="a" data-from="left">Dirigió el <b>«Circo Volante»</b>: aviones de colores que viajaban en tren por el frente, como un circo.</li>
+        <li class="a" data-from="left">En julio de 1917, una bala le hirió en la cabeza. Volvió a volar, pero ya no era el mismo.</li>
+      </ul>
+    </section>
+
+    <!-- 15 · MISIÓN 05: LA CAÍDA DEL BARÓN -->
+    <section class="slide t-red" id="s-baronfall" data-tr="dive" data-fx="smoke">
+      <div class="pad">
+        <div class="kicker a" data-from="left">21 de abril de 1918</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">La caída del Barón</div>
+        <div class="lead a" data-from="left" style="margin-top:34px;width:1080px">Persigue a un Sopwith Camel a muy baja altura sobre el río Somme. <b>Una sola bala</b> le atraviesa el pecho.</div>
+      </div>
+      <div class="panel a" data-step="1" data-from="left" style="left:110px;top:560px;width:520px">
+        <div class="h3">Versión oficial</div>
+        <div class="body">El capitán canadiense <b>Roy Brown</b>, piloto de la RAF.</div>
+      </div>
+      <div class="panel a" data-step="1" data-from="bottom" style="left:670px;top:560px;width:560px;border-color:var(--red)">
+        <div class="h3" style="color:#ff6a5c">Lo más probable</div>
+        <div class="body">Disparos desde tierra de ametralladoras <b>australianas</b>, quizá del sargento Cedric Popkin.</div>
+      </div>
+      <div class="stamp a" data-step="1" data-from="zoom" style="left:300px;top:450px">¿Quién disparó?</div>
+      <figure class="photo tilt-r a" data-step="2" data-from="right" style="left:1290px;top:140px;width:520px;height:420px"><img src="img/funeral.jpg" alt="Funeral de Manfred von Richthofen en Bertangles"><figcaption>Bertangles, 22 de abril de 1918</figcaption></figure>
+      <div class="lead a" data-step="2" data-from="bottom" style="position:absolute;left:1290px;top:620px;width:520px">Sus enemigos lo enterraron con <b>honores militares</b>. Tenía 25 años.</div>
+    </section>
+
+    <!-- 16 · MISIÓN 06: ESTADOS UNIDOS -->
+    <section class="slide t-steel" id="s-usa" data-tr="flyby" data-dir="left">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 06 · Estados Unidos</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px;width:1100px">Llegó tarde… pero llegó</div>
+      </div>
+      <ul class="bul" style="position:absolute;left:110px;top:400px;width:1060px;gap:14px">
+        <li class="a" data-from="left">Entra en guerra en <b>abril de 1917</b> con unos 130 aviones viejos: ninguno sirve para combatir.</li>
+        <li class="a" data-from="left">Antes, voluntarios estadounidenses ya volaban para Francia en la <b>Escuadrilla Lafayette</b> (1916).</li>
+        <li class="a" data-from="left">Sus pilotos usan aviones franceses. En casa fabrica el <b>motor Liberty</b> y el bombardero DH-4.</li>
+        <li class="a" data-from="left"><b>Eddie Rickenbacker</b>, antiguo piloto de carreras: 26 victorias, el mayor as de su país.</li>
+        <li class="a" data-from="left"><b>Saint-Mihiel (1918):</b> Billy Mitchell reúne casi 1500 aviones, la mayor concentración vista hasta entonces.</li>
+      </ul>
+      <figure class="photo tilt-r a" data-from="right" style="left:1230px;top:200px;width:580px;height:470px"><img src="img/rickenbacker.jpg" alt="Eddie Rickenbacker junto a su caza"><figcaption>Eddie Rickenbacker, 1918</figcaption></figure>
+      <div class="big-num a count" data-to="26" data-from="zoom" style="position:absolute;left:1240px;top:740px">26</div>
+      <div class="unit a" data-from="right" style="position:absolute;left:1440px;top:780px;width:380px">victorias de Rickenbacker</div>
+    </section>
+
+    <!-- 17 · MISIÓN 06: OTRAS POTENCIAS -->
+    <section class="slide t-paper" id="s-others" data-tr="smoke">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 06 · Otras potencias</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Otras alas en guerra</div>
+      </div>
+      <div class="panel a" data-from="tilt" style="left:110px;top:320px;width:800px;height:600px">
+        <div class="h3">Italia</div>
+        <div class="body" style="width:430px">Bombarderos <b>Caproni</b> de largo alcance contra Austria-Hungría.</div>
+        <div class="body" style="margin-top:18px">Su gran as, <b>Francesco Baracca</b> (34 victorias), llevaba un caballo rampante en su avión. En 1923, su madre se lo ofreció a un joven piloto de carreras: <b>Enzo Ferrari</b>.</div>
+      </div>
+      <figure class="photo tilt-r a" data-from="top" style="left:610px;top:360px;width:270px;height:250px"><img src="img/baracca.jpg" alt="Francesco Baracca en su avión"><figcaption>Francesco Baracca</figcaption></figure>
+      <div class="panel a" data-from="tilt" style="left:960px;top:320px;width:850px;height:280px">
+        <div class="h3">Austria-Hungría</div>
+        <div class="body">Luchó contra Italia y Rusia con pocos medios. Su mejor as: <b>Godwin von Brumowski</b> (35 victorias).</div>
+      </div>
+      <div class="panel a" data-from="tilt" style="left:960px;top:640px;width:850px;height:280px">
+        <div class="h3">Bélgica</div>
+        <div class="body"><b>Willy Coppens</b>, el gran «cazador de globos»: derribó decenas de globos de observación.</div>
+      </div>
+    </section>
+
+    <!-- 18 · MISIÓN 07: IMPERIO RUSO -->
+    <section class="slide t-snow" id="s-russia" data-tr="roll" data-fx="snow">
+      <div class="bg photo-bg lite shade-l" style="background-image:url(img/muromets.jpg)"></div>
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 07 · Imperio ruso</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Gigantes del aire</div>
+        <div class="ru a" data-from="fade" style="margin-top:14px">ИЛЬЯ МУРОМЕЦ</div>
+      </div>
+      <ul class="bul" style="position:absolute;left:110px;top:360px;width:1060px;gap:16px">
+        <li class="a" data-from="left"><b>1912:</b> nace el Servicio Aéreo Imperial, impulsado por el gran duque Alejandro Mijáilovich.</li>
+        <li class="a" data-from="left">En 1914, Rusia tenía una de las mayores flotas aéreas… pero casi todos sus <b>motores</b> venían de Francia.</li>
+        <li class="a" data-from="left"><b>Ígor Sikorski</b> crea el <b>Russki Vítiaz</b> (1913), el primer avión de cuatro motores del mundo.</li>
+        <li class="a" data-from="left">Después llega el <b>Ilyá Múromets</b>, el primer bombardero cuatrimotor. En 1914 vuela de San Petersburgo a Kiev… y vuelve.</li>
+        <li class="a" data-from="left">Su escuadra hizo unas 400 misiones y solo perdió <b>un avión</b> en combate.</li>
+      </ul>
+      <figure class="photo tilt-r a" data-from="right" style="left:1260px;top:600px;width:550px;height:370px"><img src="img/vityaz.jpg" alt="El avión Russki Vítiaz en 1913"><figcaption>El Russki Vítiaz (1913)</figcaption></figure>
+    </section>
+
+    <!-- 19 · MISIÓN 07: PIONEROS RUSOS -->
+    <section class="slide t-snow" id="s-pioneers" data-tr="shatter" data-fx="snow">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 07 · Pioneros rusos</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Valor e ingenio</div>
+      </div>
+      <div class="cards" style="top:300px">
+        <div class="card a"><div class="pic" style="background-image:url(img/nesterov.jpg);height:280px;background-position:center 25%"></div><div class="nm">Piotr Nésterov</div><div class="note">1913: primer <b class="brass">rizo</b> de la historia. 1914: derriba a un avión enemigo embistiéndolo… y muere.</div></div>
+        <div class="card a"><div class="pic" style="background-image:url(img/kotelnikov.jpg);height:280px;background-position:center 25%"></div><div class="nm">Gleb Kotélnikov</div><div class="note">Inventa el <b class="brass">paracaídas de mochila</b> (RK-1, 1911), el antepasado de los actuales.</div></div>
+        <div class="card a"><div class="pic" style="background-image:url(img/kazakov.jpg);height:280px;background-position:center 25%"></div><div class="nm">Aleksandr Kazakov</div><div class="note">El mayor as ruso: 20 victorias. Al principio intentó cazar aviones con un <b class="brass">ancla</b> colgada del suyo.</div></div>
+        <div class="card a"><div class="pic" style="background-image:url(img/seversky.jpg);height:280px;background-position:center 25%"></div><div class="nm">Alexander de Seversky</div><div class="note">Piloto naval: perdió una <b class="brass">pierna</b> en 1915 y siguió volando con una prótesis.</div></div>
+      </div>
+      <div class="lead a" data-from="bottom" style="position:absolute;left:110px;top:950px;width:1700px">El punto débil: <b>pocas fábricas</b>, copias de diseños extranjeros y falta de motores.</div>
+    </section>
+
+    <!-- 20 · MISIÓN 08: REVOLUCIÓN -->
+    <section class="slide t-red" id="s-revolution" data-tr="tear" data-fx="redembers">
+      <div class="bg photo-bg" style="background-image:url(img/petrograd.jpg);opacity:.45"></div>
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 08 · 1917</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">La revolución llega al aire</div>
+      </div>
+      <div class="dossier tilt-l a" data-from="tilt" style="left:110px;top:320px;width:800px;height:640px">
+        <div class="ru" style="color:#6b1a12;opacity:.75">ПРИКАЗ № 1</div>
+        <div class="h3" style="margin:10px 0 22px">Orden n.º 1 · Sóviet de Petrogrado, marzo de 1917</div>
+        <div class="typed" id="typed" data-text="— Cada unidad elegirá un comité de soldados.&#10;— Las armas pasan a manos de los comités, no de los oficiales.&#10;— Se suprimen los tratamientos de respeto a los oficiales."></div>
+      </div>
+      <ul class="bul" style="position:absolute;left:990px;top:330px;width:830px;gap:16px">
+        <li class="a" data-from="right"><b>Febrero de 1917:</b> cae el zar Nicolás II.</li>
+        <li class="a" data-from="right">Los pilotos eran oficiales, muchos de familias nobles: ahora sus propios soldados <b>desconfían</b> de ellos.</li>
+        <li class="a" data-from="right">Faltan piezas y combustible, hay huelgas en las fábricas y la disciplina se derrumba.</li>
+        <li class="a" data-from="right"><b>Octubre de 1917:</b> los bolcheviques de Lenin toman el poder.</li>
+        <li class="a" data-from="right"><b>Marzo de 1918:</b> Tratado de Brest-Litovsk. Rusia sale de la guerra.</li>
+      </ul>
+    </section>
+
+    <!-- 21 · MISIÓN 08: ROJOS CONTRA BLANCOS -->
+    <section class="slide" id="s-redswhites" data-tr="strafe">
+      <div class="half reds">
+        <div class="kicker a" data-from="left" style="color:#ffd9cf">Guerra civil rusa</div>
+        <div class="h2 a" data-from="left">Rojos</div>
+        <ul class="bul" style="gap:16px">
+          <li class="a" data-from="left"><b>24 de mayo de 1918:</b> nace la Flota Aérea Roja Obrera y Campesina.</li>
+          <li class="a" data-from="left">Hereda unos 1300 aviones del zar, pero solo unos 300 pueden volar.</li>
+          <li class="a" data-from="left">Muchos de sus pilotos eran antiguos oficiales del zar, vigilados por <b>comisarios políticos</b>.</li>
+        </ul>
+      </div>
+      <div class="half whites">
+        <div class="kicker a" data-from="right" style="color:#5a1a10">Guerra civil rusa</div>
+        <div class="h2 a" data-from="right">Blancos</div>
+        <ul class="bul" style="gap:16px">
+          <li class="a" data-from="right">No tuvieron una fuerza aérea propia: dependían de la ayuda <b>británica y francesa</b>.</li>
+          <li class="a" data-from="right">Kazakov, el gran as ruso, luchó junto a los británicos en <b>Arcángel</b>.</li>
+          <li class="a" data-from="right">Murió en 1919 al estrellarse con su avión.</li>
+        </ul>
+      </div>
+      <div class="vs a" data-from="spin">VS</div>
+      <div class="a" data-from="bottom" style="position:absolute;left:0;right:0;bottom:0;padding:26px 90px;background:#0b0b0b;font:600 38px/1.2 var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--brass2);text-align:center;z-index:4">Pilotos que lucharon juntos por el zar acabaron en bandos enemigos</div>
+    </section>
+
+    <!-- 22 · MISIÓN 09: CONSECUENCIAS -->
+    <section class="slide t-steel" id="s-consequences" data-tr="burn">
+      <div class="map" id="map-cons" data-map="europe" data-focus="berlin,petrogrado,moscu,lipetsk,brest" data-region="1230,170,640,820" data-cities="berlin,petrogrado,moscu,lipetsk,brest"></div>
+      <div class="bg" style="background:linear-gradient(90deg,rgba(8,9,8,.96) 0%,rgba(8,9,8,.86) 55%,rgba(8,9,8,.25) 100%)"></div>
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 09 · Consecuencias</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Empezar de cero</div>
+      </div>
+      <div class="panel a" data-from="left" style="left:110px;top:320px;width:1080px">
+        <div class="h3">1 · Fuga de talentos</div>
+        <div class="body">Ingenieros y pilotos huyen al extranjero. Los más famosos: <b>Ígor Sikorski</b> y Alexander de Seversky.</div>
+      </div>
+      <div class="panel a" data-from="left" style="left:110px;top:540px;width:1080px">
+        <div class="h3">2 · Una aviación soviética nueva</div>
+        <div class="body">1918: nace el <b>TsAGI</b>, el gran centro de investigación aeronáutica, dirigido por Nikolái Zhukovski. Allí empieza Túpolev.</div>
+      </div>
+      <div class="panel a" data-from="left" style="left:110px;top:760px;width:1080px">
+        <div class="h3">3 · Una alianza secreta</div>
+        <div class="body">Desde 1922, la Rusia soviética y Alemania colaboran. En <b>Lípetsk</b> (1926-1933), Alemania entrena pilotos en secreto, aunque el Tratado de Versalles se lo prohibía.</div>
+      </div>
+    </section>
+
+    <!-- 23 · MISIÓN 09: SIKORSKI, LA HUIDA -->
+    <section class="slide t-steel" id="s-sikorsky" data-tr="flyby" data-dir="right">
+      <div class="map" id="map-atl" data-map="atlantic" data-cities="petrogrado,murmansk,inglaterra,paris,nuevayork" data-routes="escape"></div>
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 09 · El genio exiliado</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Ígor Sikorski</div>
+      </div>
+      <figure class="photo tilt-r a" data-from="top" style="left:930px;top:90px;width:300px;height:390px"><img src="img/sikportrait.jpg" alt="Retrato de Ígor Sikorski"><figcaption>Sikorski en 1928</figcaption></figure>
+      <div class="panel a" data-from="left" style="left:110px;top:300px;width:780px">
+        <ul class="bul" style="gap:12px">
+          <li>Nace en <b>Kiev</b> en 1889 (entonces Imperio ruso; hoy, Ucrania).</li>
+          <li>Para los bolcheviques es «amigo del zar»: su vida corre <b>peligro</b>.</li>
+          <li><b>1918:</b> huye por Múrmansk. El <b>30 de marzo de 1919</b> llega a Nueva York casi sin dinero.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 24 · MISIÓN 09: DEL BOMBARDERO AL HELICÓPTERO -->
+    <section class="slide sky-dawn" id="s-heli" data-tr="spin">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 09 · Ígor Sikorski</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px">Del bombardero al helicóptero</div>
+      </div>
+      <figure class="photo tilt-r a" data-from="right" style="left:1260px;top:290px;width:550px;height:420px"><img src="img/r4.jpg" alt="Helicóptero Sikorsky R-4"><figcaption>Sikorsky R-4, el primero fabricado en serie</figcaption></figure>
+      <div class="tl-item a" data-from="bottom" style="left:110px;top:330px;width:520px"><div class="yr">1923</div><div class="txt" style="margin-top:14px">Funda su empresa en una <b>granja de pollos</b> de Nueva York. El compositor ruso <b>Serguéi Rajmáninov</b>, también exiliado, invierte 5000 dólares y es su vicepresidente.</div></div>
+      <div class="tl-item a" data-from="bottom" style="left:680px;top:330px;width:500px"><div class="yr">1930s</div><div class="txt" style="margin-top:14px">Sus grandes <b>hidroaviones</b> (los «Clipper» de Pan Am) abren rutas sobre los océanos.</div></div>
+      <div class="tl-item a" data-from="bottom" style="left:110px;top:640px;width:520px"><div class="yr">1939</div><div class="txt" style="margin-top:14px">Vuela el <b>VS-300</b>, el primer helicóptero práctico de Estados Unidos.</div></div>
+      <div class="tl-item a" data-from="bottom" style="left:680px;top:640px;width:500px"><div class="yr">1942</div><div class="txt" style="margin-top:14px">El <b>R-4</b>: el primer helicóptero fabricado en serie del mundo.</div></div>
+      <div class="a" data-from="zoom" style="position:absolute;left:1260px;top:790px;width:560px;font:700 44px/1.15 var(--f-head);text-transform:uppercase;color:var(--text)">La revolución le quitó su país. <span class="brass">Él le dio al mundo el helicóptero.</span></div>
+    </section>
+
+    <!-- 25 · MISIÓN 10: CONCLUSIÓN -->
+    <section class="slide sky-night" id="s-conclusion" data-tr="smoke" data-fx="embers">
+      <div class="pad">
+        <div class="kicker a" data-from="left">Misión 10 · Conclusión</div>
+        <div class="h2 a" data-from="left" style="margin-top:24px;font-size:76px">Cuatro años que cambiaron el cielo</div>
+      </div>
+      <div style="position:absolute;left:110px;top:330px;width:1700px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px">
+        <div class="panel a" data-from="top" style="position:relative"><div class="unit">Velocidad</div><div class="big-num" style="font-size:96px;margin-top:10px">116 → <span class="count" data-to="222">222</span></div><div class="small">km/h (de un avión de 1914 a un caza de 1918)</div></div>
+        <div class="panel a" data-from="top" style="position:relative"><div class="unit">Potencia del motor</div><div class="big-num" style="font-size:96px;margin-top:10px">90 → <span class="count" data-to="200">200</span></div><div class="small">caballos de vapor</div></div>
+        <div class="panel a" data-from="top" style="position:relative"><div class="unit">Aviones</div><div class="big-num" style="font-size:66px;margin-top:22px;margin-bottom:14px">&lt;1000 → +200 000</div><div class="small">de la flota de 1914 a los fabricados en toda la guerra</div></div>
+      </div>
+      <ul class="bul" style="position:absolute;left:110px;top:640px;width:1700px;gap:18px">
+        <li class="a" data-step="1" data-from="left">La guerra aceleró la técnica: el avión pasó de juguete a <b>arma decisiva</b>.</li>
+        <li class="a" data-step="2" data-from="left">Ganó quien tenía <b>industria</b>: fábricas, motores y materias primas.</li>
+        <li class="a" data-step="3" data-from="left">La política también vuela: la Revolución rusa <b>rompió</b> su aviación y mandó a sus genios al exilio.</li>
+      </ul>
+    </section>
+
+    <!-- 26 · FIN -->
+    <section class="slide sky-dawn" id="s-end" data-tr="blast" data-fx="embers">
+      <div id="sunset-planes"></div>
+      <div class="title-wrap" style="position:absolute;left:0;right:0;top:280px;text-align:center">
+        <div class="kicker a" data-from="top">Fin de la misión</div>
+        <div class="a" data-from="zoom" style="margin-top:30px;font:700 120px/1 var(--f-stencil);text-transform:uppercase;color:var(--text);text-shadow:0 8px 40px rgba(0,0,0,.6)">La aviación cambió la guerra</div>
+        <div class="a" data-from="zoom" style="margin-top:20px;font:700 88px/1 var(--f-stencil);text-transform:uppercase;color:var(--brass2)">y la historia cambió la aviación</div>
+        <div class="a" data-from="bottom" style="margin-top:70px;font:600 64px/1 var(--f-head);letter-spacing:.2em;text-transform:uppercase;color:var(--text)">¿Preguntas?</div>
+      </div>
+      <svg class="skyline" viewBox="0 0 1920 170" preserveAspectRatio="none" style="position:absolute;left:0;bottom:0;width:1920px;height:150px;fill:#050403"><path d="M0 170 V128 L140 124 L180 104 L240 106 L280 126 L520 130 L560 116 L640 118 L700 132 L960 134 L1000 112 L1060 114 L1100 134 L1380 136 L1420 120 L1500 122 L1540 138 L1920 140 V170 Z"/></svg>
+    </section>
+
+    <!-- 27 · FUENTES -->
+    <section class="slide t-steel" id="s-credits" data-tr="fade">
+      <div class="pad">
+        <div class="kicker">Para saber más</div>
+        <div class="h2" style="margin-top:24px;font-size:80px">Fuentes y créditos</div>
+      </div>
+      <div class="credits" id="credits"></div>
+    </section>
+
+  </div>
+  <div id="fxlayer"></div>
+  <canvas id="fx"></canvas>
+  <div id="flash"></div>
+  <div id="grain"></div>
+  <div id="vignette"></div>
+</div>
+
+<div id="hud"><span id="count">01 / 27</span><div id="bartrack"><div id="bar"></div></div><span id="snd">SONIDO: SÍ (S)</span><span>F: PANTALLA COMPLETA</span></div>
+<div id="fullhint">F · PANTALLA COMPLETA</div>
+
+<div id="start">
+  <div class="start-inner">
+    <div class="start-kicker">HISTORIA · 4.º ESO</div>
+    <div class="start-title">GUERRA EN EL CIELO</div>
+    <div class="start-sub">La aviación en la Primera Guerra Mundial y la Revolución rusa</div>
+    <button id="start-btn" type="button">▶ DESPEGAR</button>
+    <div class="start-keys">Clic, → o espacio: avanzar · ←: volver · F: pantalla completa · S: sonido</div>
+  </div>
+</div>
+
+<script src="js/gsap.min.js?v=5"></script>
+<script src="js/mapdata.js?v=5"></script>
+<script src="js/credits.js?v=5"></script>
+<script src="js/deck.js?v=5"></script>
+<script src="js/slides.js?v=5"></script>
+</body>
+</html>
