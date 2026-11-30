@@ -35,16 +35,17 @@
     const cities = (el.dataset.cities || '').split(',').filter(Boolean);
     const routes = (el.dataset.routes || '').split(',').filter(Boolean);
     const left = (el.dataset.left || '').split(',');
+    const CW = +el.dataset.w || 1920, CH = +el.dataset.h || 1080;
     let vb = `0 0 ${m.w} ${m.h}`, k = 1;
     if (el.dataset.focus) {
       const pts = el.dataset.focus.split(',').map((c) => m.pts[c]);
-      const [rx, ry, rw, rh] = el.dataset.region.split(',').map(Number);
+      const [rx, ry, rw, rh] = (el.dataset.region || `0,0,${CW},${CH}`).split(',').map(Number);
       const pad = 90;
       const x0 = Math.min(...pts.map((p) => p[0])) - pad, x1 = Math.max(...pts.map((p) => p[0])) + pad;
       const y0 = Math.min(...pts.map((p) => p[1])) - pad, y1 = Math.max(...pts.map((p) => p[1])) + pad;
       const s = Math.min(rw / (x1 - x0), rh / (y1 - y0));
       const X0 = rx + (rw - (x1 - x0) * s) / 2, Y0 = ry + (rh - (y1 - y0) * s) / 2;
-      vb = `${x0 - X0 / s} ${y0 - Y0 / s} ${1920 / s} ${1080 / s}`;
+      vb = `${x0 - X0 / s} ${y0 - Y0 / s} ${CW / s} ${CH / s}`;
       k = 1 / s;
     }
     const fs = 30 * k, r = 9 * k;

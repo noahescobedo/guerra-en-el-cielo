@@ -394,7 +394,12 @@
   T.back = (cur, next) => {
     const tl = gsap.timeline();
     tl.to(cur, { x: 200, opacity: 0, duration: 0.3, ease: 'power2.in' });
-    tl.add(() => { reset(cur); activate(next); $$('[data-step]', next).forEach((e) => e.classList.remove('pending')); steps.set(next, 99); hook(next, 'enter', true); });
+    tl.add(() => {
+      reset(cur); activate(next);
+      $$('[data-step]', next).forEach((e) => e.classList.remove('pending'));
+      $$('[data-hide-step]', next).forEach((e) => { e.style.visibility = 'hidden'; });
+      steps.set(next, 99); hook(next, 'enter', true);
+    });
     tl.from(next, { x: -200, opacity: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform,opacity' });
     return tl;
   };
@@ -662,6 +667,7 @@
           gsap.from(e, Object.assign(vars, { duration: 0.75, delay: i * 0.08, ease: 'power3.out', clearProps: 'transform,opacity,filter' }));
         }
       });
+      $$(`[data-hide-step="${st + 1}"]`, s).forEach((e) => gsap.to(e, { opacity: 0, x: -80, duration: 0.45, ease: 'power2.in' }));
       hook(s, 'step', st + 1);
       return;
     }
@@ -750,6 +756,7 @@
       for (let n = 1; $$(`[data-step="${n}"]`, s).length; n++) {
         steps.set(s, n);
         $$(`[data-step="${n}"]`, s).forEach((e) => e.classList.remove('pending'));
+        $$(`[data-hide-step="${n}"]`, s).forEach((e) => { e.style.visibility = 'hidden'; });
         hook(s, 'step', n);
       }
     }, 1200);
