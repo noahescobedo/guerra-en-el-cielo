@@ -228,7 +228,7 @@ ul.bul li b, .body b, .lead b { color: var(--brass2); font-weight: 700; }
 .pilot .nm { font: 700 28px/1.05 var(--f-head); text-transform: uppercase; }
 .pilot .v { font: 400 21px/1.2 var(--f-type); color: var(--brass2); margin: 6px 0 8px; }
 .pilot .tx { font: 500 23px/1.22 var(--f-body); color: var(--text); }
-.pilot .imm { display: block; width: 230px; height: 80px; margin-top: 8px; }
+.pilot .imm { display: block; width: 250px; height: 112px; margin-top: 8px; }
 .half.whites .h2, .half.whites .body, .half.whites li { color: #16130c; }
 .half.whites ul.bul li b { color: #5a1a10; }
 .half .h2 { margin: 22px 0 30px; }
