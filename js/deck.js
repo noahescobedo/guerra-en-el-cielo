@@ -69,7 +69,7 @@
     }
     return {
       init,
-      toggle() { on = !on; return on; },
+      toggle() { on = !on; if (master) master.gain.setTargetAtTime(on ? 0.5 : 0, now(), 0.05); return on; },
       get on() { return on; },
       burst(n = 10, gap = 0.075, pan = 0) {
         if (!ok()) return; const t = now();
@@ -113,6 +113,32 @@
         bp.type = 'bandpass'; bp.frequency.value = 500; bp.Q.value = 0.6;
         g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.35, t + dur * 0.45); g2.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         n.connect(bp); bp.connect(g2); out(g2);
+      },
+      // zumbido de motor suave y largo (travesía de Sikorski); devuelve una función para cortarlo
+      drone(dur = 6, delay = 0, pan0 = 0.5, pan1 = -0.5) {
+        if (!ok()) return null;
+        const t = now() + delay, end = t + dur;
+        const o1 = ac.createOscillator(), o2 = ac.createOscillator(), lp = ac.createBiquadFilter();
+        const am = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain(), g = ac.createGain(), kill = ac.createGain();
+        o1.type = o2.type = 'sawtooth';
+        o1.frequency.setValueAtTime(68, t); o1.frequency.setValueAtTime(68, end - 1.5); o1.frequency.linearRampToValueAtTime(56, end);
+        o2.frequency.setValueAtTime(68.7, t); o2.frequency.setValueAtTime(68.7, end - 1.5); o2.frequency.linearRampToValueAtTime(56.6, end);
+        lp.type = 'lowpass'; lp.frequency.value = 380;
+        lfo.frequency.value = 17; depth.gain.value = 0.25; am.gain.value = 0.75;
+        lfo.connect(depth); depth.connect(am.gain);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 1.5);
+        g.gain.setValueAtTime(0.07, end - 1.8); g.gain.exponentialRampToValueAtTime(0.0001, end);
+        o1.connect(lp); o2.connect(lp); lp.connect(am); am.connect(g); g.connect(kill);
+        if (ac.createStereoPanner) {
+          const p = ac.createStereoPanner(); p.pan.setValueAtTime(pan0, t); p.pan.linearRampToValueAtTime(pan1, end);
+          kill.connect(p); p.connect(master);
+        } else kill.connect(master);
+        [o1, o2, lfo].forEach((o) => { o.start(t); o.stop(end + 0.05); });
+        return () => {
+          const n = now();
+          kill.gain.setTargetAtTime(0, n, 0.08);
+          [o1, o2, lfo].forEach((o) => { try { o.stop(n + 0.5); } catch (_) { /* ya parado */ } });
+        };
       },
       whoosh(dur = 0.9) {
         if (!ok()) return; const t = now();

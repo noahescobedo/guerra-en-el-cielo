@@ -6,8 +6,8 @@
 <title>Guerra en el cielo</title>
 <meta name="description" content="La aviación en la Primera Guerra Mundial y la Revolución rusa. Presentación de Historia, 4.º ESO.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0b09'/%3E%3Cpath d='M8 30h48v6H8zM28 14h8v38h-8zM18 48h28v5H18z' fill='%23d0a64b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/fonts.css?v=11">
-<link rel="stylesheet" href="css/deck.css?v=11">
+<link rel="stylesheet" href="css/fonts.css?v=12">
+<link rel="stylesheet" href="css/deck.css?v=12">
 </head>
 <body>
 
@@ -15,7 +15,13 @@
   <defs>
     <!-- biplano de perfil, morro a la izquierda (viewBox 0 0 400 170) -->
     <symbol id="sil-biplane" viewBox="0 0 400 170">
-      <ellipse cx="22" cy="72" rx="7" ry="58" opacity=".35"/>
+      <!-- hélice girando: de perfil, la pala se acorta y se alarga -->
+      <ellipse cx="22" cy="72" rx="5" ry="58" fill="#efe3c4" opacity=".22"/>
+      <g transform="translate(22 72)">
+        <rect x="-3.5" y="-58" width="7" height="116" rx="3.5">
+          <animateTransform attributeName="transform" type="scale" values="1 1;1 .7;1 .08;1 .7;1 1" dur=".14s" repeatCount="indefinite"/>
+        </rect>
+      </g>
       <path d="M26 62 L44 56 L86 50 L336 70 L384 66 L386 78 L338 86 L86 92 L44 88 L26 82 Z"/>
       <rect x="58" y="22" width="160" height="11" rx="5"/>
       <rect x="70" y="95" width="140" height="10" rx="5"/>
@@ -561,10 +567,10 @@
   </div>
 </div>
 
-<script src="js/gsap.min.js?v=11"></script>
-<script src="js/mapdata.js?v=11"></script>
-<script src="js/credits.js?v=11"></script>
-<script src="js/deck.js?v=11"></script>
-<script src="js/slides.js?v=11"></script>
+<script src="js/gsap.min.js?v=12"></script>
+<script src="js/mapdata.js?v=12"></script>
+<script src="js/credits.js?v=12"></script>
+<script src="js/deck.js?v=12"></script>
+<script src="js/slides.js?v=12"></script>
 </body>
 </html>

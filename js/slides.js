@@ -256,8 +256,11 @@
   };
 
   /* ---------- Sikorski: la huida ---------- */
+  let droneStop = null;
   H['s-sikorsky'] = {
-    enter(slide, back) { const m = $('#map-atl', slide); if (back) routesDone(m); else { drawRoutes(m, 6, true); setTimeout(() => sfx.engine(2.2, -1), 700); } },
+    // el zumbido dura lo mismo que la ruta (empieza a los 0,6 s y tarda 6 s en llegar a Nueva York)
+    enter(slide, back) { const m = $('#map-atl', slide); if (back) routesDone(m); else { drawRoutes(m, 6, true); droneStop = sfx.drone(6, 0.6); } },
+    leave() { if (droneStop) droneStop(); droneStop = null; },
   };
 
   /* ---------- final: aviones al atardecer ---------- */
