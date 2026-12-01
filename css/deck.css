@@ -119,15 +119,7 @@ ul.bul li b, .body b, .lead b { color: var(--brass2); font-weight: 700; }
 .nuke-ground { position: absolute; left: 0; top: 0; width: 1920px; height: 400px; z-index: 2; background: linear-gradient(180deg, #3a2a1b 0%, #15100b 45%, #060504 100%); box-shadow: 0 -30px 50px rgba(60, 40, 24, .6); }
 .nuke-bomb { position: absolute; left: 0; top: 0; z-index: 4; width: 150px; filter: drop-shadow(0 0 16px rgba(255, 225, 180, .35)); }
 .nuke-bomb svg { display: block; }
-.mush { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 3; }
-.mush > div { position: absolute; }
-.m-base, .m-stem { transform-origin: 50% 100%; }
-.m-cap { transform-origin: 50% 62%; }
-.mush .puff { position: absolute; border-radius: 50%; }
-.puff.pl { background: radial-gradient(circle at 38% 32%, #f7e2bd 0%, #cfa274 32%, #87603f 58%, rgba(90, 62, 42, 0) 71%); }
-.puff.pm { background: radial-gradient(circle at 40% 35%, #d9b08a 0%, #9c6f4b 34%, #5e4130 60%, rgba(70, 48, 36, 0) 71%); }
-.puff.pd { background: radial-gradient(circle at 45% 40%, #8a5e40 0%, #57392a 40%, #2e1f17 62%, rgba(40, 26, 18, 0) 71%); }
-.mush .core { position: absolute; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 214, 140, .95) 0%, rgba(255, 140, 40, .7) 35%, rgba(200, 60, 10, 0) 70%); mix-blend-mode: screen; }
+.mushcv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 3; pointer-events: none; }
 .burnring { position: absolute; left: 0; top: 0; border-radius: 50%; z-index: 7; box-shadow: 0 0 40px 26px rgba(255, 140, 40, .65), inset 0 0 50px 22px rgba(255, 190, 80, .55); }
 .sil { fill: currentColor; }
 

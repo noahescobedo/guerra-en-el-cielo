@@ -694,23 +694,136 @@
     '<path d="M48 64 L56 112 H84 L92 64 Z" fill="#34372a"/>' +
     '<ellipse cx="70" cy="200" rx="64" ry="96" fill="url(#nukeg)"/>' +
     '<path d="M8 196 H132" stroke="rgba(0,0,0,.4)" stroke-width="3"/>' +
-    '<ellipse cx="48" cy="168" rx="9" ry="42" fill="rgba(255,255,255,.14)"/></svg>';
+    '<ellipse cx="48" cy="168" rx="9" ry="42" fill="rgba(255,255,255,.14)"/>' + trefoil(70, 206, 27) + '</svg>';
+  // símbolo de radiactividad (trébol negro sobre amarillo)
+  function trefoil(cx, cy, r) {
+    const r1 = r * 0.27, r2 = r * 0.86, P = (rr, a) => `${(cx + rr * Math.cos(a)).toFixed(2)} ${(cy - rr * Math.sin(a)).toFixed(2)}`;
+    let s = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f2c200" stroke="#111" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${(r * 0.17).toFixed(2)}" fill="#111"/>`;
+    [30, 150, 270].forEach((c) => {
+      const a1 = (c - 30) * Math.PI / 180, a2 = (c + 30) * Math.PI / 180;
+      s += `<path d="M${P(r1, a1)} L${P(r2, a1)} A${r2} ${r2} 0 0 0 ${P(r2, a2)} L${P(r1, a2)} A${r1} ${r1} 0 0 1 ${P(r1, a1)} Z" fill="#111"/>`;
+    });
+    return s;
+  }
+  // bocanadas de humo con textura (ruido fractal), en varios tonos: del fuego al humo frío
+  let puffs = null;
+  function makePuffs() {
+    const S = 128, TONES = { hot: [255, 236, 178], warm: [244, 156, 72], ember: [176, 86, 40], lit: [206, 184, 162], smoke: [128, 108, 96], dark: [62, 53, 49] };
+    const out = {};
+    Object.keys(TONES).forEach((k) => { out[k] = []; });
+    const OCT = [4, 8, 16, 32], AMP = [0.5, 0.25, 0.15, 0.1];
+    for (let v = 0; v < 4; v++) {
+      const grids = OCT.map((n) => { const a = new Float32Array((n + 1) * (n + 1)); for (let i = 0; i < a.length; i++) a[i] = Math.random(); return a; });
+      const field = new Float32Array(S * S);
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+        let f = 0;
+        for (let o = 0; o < 4; o++) {
+          const n = OCT[o], gx = x / S * n, gy = y / S * n, x0 = gx | 0, y0 = gy | 0, w = n + 1, g = grids[o];
+          const sx = (gx - x0) * (gx - x0) * (3 - 2 * (gx - x0)), sy = (gy - y0) * (gy - y0) * (3 - 2 * (gy - y0));
+          const a = g[y0 * w + x0], b = g[y0 * w + x0 + 1], c = g[(y0 + 1) * w + x0], d = g[(y0 + 1) * w + x0 + 1];
+          f += AMP[o] * (a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy);
+        }
+        field[y * S + x] = f;
+      }
+      for (const k in TONES) {
+        const cv = document.createElement('canvas'); cv.width = cv.height = S;
+        const g = cv.getContext('2d'), img = g.createImageData(S, S), [r0, g0, b0] = TONES[k];
+        for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+          const dx = (x - S / 2) / (S / 2), dy = (y - S / 2) / (S / 2), r = Math.sqrt(dx * dx + dy * dy), n = field[y * S + x];
+          const edge = Math.max(0, 1 - r);
+          const a = Math.max(0, Math.min(1, (Math.pow(edge, 0.85) * (0.3 + 1.05 * n) - 0.16 * (1 - edge)) * 1.3));
+          const shade = 0.7 + 0.42 * n - 0.2 * dy; // más claro arriba: luz desde el cielo
+          const i = (y * S + x) * 4;
+          img.data[i] = Math.min(255, r0 * shade); img.data[i + 1] = Math.min(255, g0 * shade); img.data[i + 2] = Math.min(255, b0 * shade); img.data[i + 3] = a * 255;
+        }
+        g.putImageData(img, 0, 0);
+        out[k].push(cv);
+      }
+    }
+    return out;
+  }
+  setTimeout(() => { puffs = puffs || makePuffs(); }, 2500);
+  // hongo nuclear: simulación de partículas que depende solo del tiempo t (se puede pausar y rebobinar)
   function mushroom(cx, g) {
-    const m = document.createElement('div');
-    m.className = 'mush';
-    const P = (x, y, s, c) => `<i class="puff ${c}" style="left:${Math.round(x - s / 2)}px;top:${Math.round(y - s / 2)}px;width:${Math.round(s)}px;height:${Math.round(s)}px"></i>`;
-    let base = '', stem = '', cap = '';
-    for (let i = 0; i <= 10; i++) { const k = i / 10; base += P(80 + k * 1040 + rand(-20, 20), 130 - Math.sin(k * Math.PI) * 40 + rand(-10, 10), rand(170, 250), i % 3 ? 'pd' : 'pm'); }
-    const sh = g - 450;
-    for (let i = 0; i <= 9; i++) { const k = i / 9; stem += P(130 + rand(-16, 16), sh * (1 - k), 150 + 80 * Math.abs(2 * k - 1), k > 0.3 && k < 0.8 ? 'pd' : 'pm'); }
-    for (let i = 0; i <= 11; i++) { const a = Math.PI * (1 + i / 11); cap += P(420 + 300 * Math.cos(a), 250 + 150 * Math.sin(a), rand(200, 260), Math.abs(i - 5.5) < 3 ? 'pl' : 'pm'); }
-    for (let i = 0; i < 8; i++) cap += P(420 + rand(-220, 220), 230 + rand(-70, 60), rand(170, 230), 'pm');
-    for (let i = 0; i <= 8; i++) cap += P(160 + i * 65, 305 + rand(-12, 12), rand(160, 210), 'pd');
-    cap += '<i class="core" style="left:200px;top:220px;width:440px;height:170px"></i>';
-    m.innerHTML = `<div class="m-base" style="left:${cx - 600}px;top:${g - 140}px;width:1200px;height:200px">${base}</div>` +
-      `<div class="m-stem" style="left:${cx - 130}px;top:450px;width:260px;height:${sh}px">${stem}</div>` +
-      `<div class="m-cap" style="left:${cx - 420}px;top:110px;width:840px;height:400px">${cap}</div>`;
-    return m;
+    const SP = puffs || (puffs = makePuffs()), RES = 0.5;
+    const cv = document.createElement('canvas');
+    cv.className = 'mushcv'; cv.width = W * RES; cv.height = H * RES;
+    const ctx = cv.getContext('2d');
+    const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+    const capY = (t) => g - 150 - 390 * ease(t / 1.7);
+    const capR = (t) => 70 + 240 * ease(t / 1.9);
+    const tubeR = (t) => 55 + 100 * ease(t / 1.9);
+    const rv = () => (Math.random() * 4) | 0;
+    const parts = [];
+    for (let i = 0; i < 190; i++) parts.push({ k: 'cap', tb: Math.random() * 0.22, life: 9, th: Math.random() * 6.283, ph: Math.random() * 6.283, w: 0.8 + Math.random() * 0.8, s: 110 + Math.random() * 120, v: rv(), rr: 0.7 + Math.random() * 0.5 });
+    for (let i = 0; i < 170; i++) parts.push({ k: 'stem', tb: Math.random() * 2.5, life: 1.7, off: Math.random() * 2 - 1, s: 105 + Math.random() * 90, v: rv(), sp: 380 + Math.random() * 220, wob: Math.random() * 6 });
+    for (let i = 0; i < 110; i++) parts.push({ k: 'surge', tb: 0.04 + Math.random() * 0.55, life: 3.2, dir: Math.random() < 0.5 ? -1 : 1, v0: 450 + Math.random() * 1100, s: 100 + Math.random() * 140, v: rv(), lift: 20 + Math.random() * 110 });
+    for (let i = 0; i < 70; i++) parts.push({ k: 'fire', tb: Math.random() * 0.18, life: 0.95, a: Math.random() * 6.283, v0: 300 + Math.random() * 650, s: 110 + Math.random() * 130, v: rv() });
+    const tone = (temp, shade) => temp > 0.72 ? 'hot' : temp > 0.5 ? 'warm' : temp > 0.3 ? 'ember' : shade;
+    function render(t) {
+      ctx.setTransform(RES, 0, 0, RES, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const cy = capY(t), cr = capR(t), tr = tubeR(t), span = cr + tr, list = [];
+      for (const p of parts) {
+        const age = t - p.tb;
+        if (age < 0 || age > p.life) continue;
+        let x, y, z = 0, s = p.s, temp, a, shade = 'smoke';
+        if (p.k === 'cap') {
+          // anillo que se enrolla: sube por dentro, sale por arriba y baja por fuera
+          const ph = p.ph - 1.3 * p.w * age, th = p.th + 0.12 * age, rad = cr + tr * p.rr * Math.cos(ph);
+          x = cx + rad * Math.cos(th); z = rad * Math.sin(th);
+          const dome = 1 - Math.min(1, Math.pow((x - cx) / span, 2));
+          y = cy - tr * p.rr * Math.sin(ph) * 0.8 - 0.2 * tr - tr * 0.45 * dome + z * 0.1;
+          s *= 0.45 + 0.65 * ease(t / 1.6);
+          temp = Math.max(0, 1 - t / 1.5 - 0.35 * Math.max(0, Math.cos(ph)));
+          a = Math.min(1, age / 0.12);
+          shade = y < cy - tr * 0.15 ? 'lit' : 'dark';
+        } else if (p.k === 'stem') {
+          y = g - 40 - p.sp * age;
+          const top = cy + tr * 0.55;
+          if (y < top) continue;
+          x = cx + p.off * (44 + 34 * ease(t / 2) + (g - y) * 0.04) + Math.sin(age * 3 + p.wob) * 10;
+          s *= 0.7 + 0.3 * ease(t / 1.5);
+          temp = Math.max(0, 0.85 - age * 0.9 - t * 0.25);
+          a = Math.min(1, age / 0.2) * Math.min(1, (y - top) / 80);
+        } else if (p.k === 'surge') {
+          // oleada de polvo que corre por el suelo
+          x = cx + p.dir * (60 + p.v0 / 2.2 * (1 - Math.exp(-2.2 * age)));
+          y = g - 10 - p.lift * (1 - Math.exp(-1.5 * age));
+          s *= 0.6 + 0.8 * Math.min(1, age / 1.5);
+          temp = Math.max(0, 0.45 - age * 0.6);
+          a = Math.min(1, age / 0.15) * Math.max(0, 1 - age / p.life) * 0.9;
+          shade = 'smoke';
+        } else {
+          const d = p.v0 / 3 * (1 - Math.exp(-3 * age));
+          x = cx + Math.cos(p.a) * d; y = g - 60 + Math.sin(p.a) * d * 0.7 - 140 * age;
+          s *= 0.6 + age; temp = 1 - age * 0.9; a = Math.max(0, 1 - age / p.life);
+        }
+        list.push({ x, y, z, s, a, img: SP[tone(temp, shade)][p.v] });
+      }
+      list.sort((u, v) => u.z - v.z);
+      for (const d of list) { ctx.globalAlpha = d.a * 0.85; ctx.drawImage(d.img, d.x - d.s / 2, d.y - d.s / 2, d.s, d.s); }
+      // fuego dentro de la nube
+      if (t < 2.3) {
+        const k = 1 - t / 2.3, gr = ctx.createRadialGradient(cx, cy + tr * 0.3, 0, cx, cy + tr * 0.3, span);
+        gr.addColorStop(0, `rgba(255,190,90,${0.5 * k})`); gr.addColorStop(1, 'rgba(255,120,40,0)');
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 1; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      // onda expansiva: anillo en el suelo y cúpula de aire comprimido
+      if (t < 1.3) {
+        const k = t / 1.3, rx = 60 + 1650 * ease(k);
+        ctx.globalAlpha = (1 - k) * 0.85; ctx.strokeStyle = '#fff1d6'; ctx.lineWidth = 12 * (1 - k) + 2;
+        ctx.beginPath(); ctx.ellipse(cx, g + 4, rx, rx * 0.075, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      if (t < 0.85) {
+        const k = t / 0.85;
+        ctx.globalAlpha = (1 - k) * 0.55; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 30 * (1 - k) + 2;
+        ctx.beginPath(); ctx.arc(cx, g, 40 + 1150 * ease(k), Math.PI, 2 * Math.PI); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+    return { el: cv, render };
   }
   // la bomba cae, la cámara la sigue y estalla en un hongo
   T.nuke = (cur, next) => {
@@ -722,7 +835,7 @@
     for (let i = 0; i < 34; i++) { const x = Math.round(rand(40, 1880)), y = Math.round(rand(0, 1080)), l = Math.round(rand(90, 300)); ls += `M${x} ${y}v${l}M${x} ${y + 1080}v${l}`; }
     lines.innerHTML = `<svg width="1920" height="2160" viewBox="0 0 1920 2160"><path d="${ls}" stroke="rgba(235,225,205,.35)" stroke-width="2.5" stroke-linecap="round"/></svg>`;
     bomb.innerHTML = BOMB;
-    const m = mushroom(W / 2, G);
+    const mush = mushroom(W / 2, G), m = mush.el, sim = { t: 0 };
     [sky, lines, ground, m, bomb].forEach((e) => layer.appendChild(e));
     sky.style.clipPath = `inset(${H}px 0 0 0)`;
     gsap.set(lines, { opacity: 0 }); gsap.set(ground, { y: H }); gsap.set(m, { autoAlpha: 0 });
@@ -755,18 +868,15 @@
       gsap.ticker.remove(trail); bomb.remove();
       sfx.boom(1); sfx.boom(0.85, 0.35); sfx.crackle(1.8, 110);
       flash('#fff4dc', 1, 1.3); shake(44, 1.2);
-      fx.explosion(W / 2, G, 1.6); fx.embersAt(W / 2, G - 20, 40); fx.ring(W / 2, G, 'rgba(255,230,190,.9)');
+      fx.embersAt(W / 2, G - 20, 60);
     }, T0);
-    const [mb, ms, mc] = ['.m-base', '.m-stem', '.m-cap'].map((s) => $(s, m));
-    tl.set(m, { autoAlpha: 1, filter: 'brightness(2.4) saturate(1.4)' }, T0);
-    tl.fromTo(mb, { scaleX: 0.1, scaleY: 0.3, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 1, ease: 'power3.out' }, T0);
-    tl.fromTo(ms, { scaleY: 0 }, { scaleY: 1, duration: 1.2, ease: 'power2.out' }, T0);
-    tl.fromTo(mc, { y: G - 360, scale: 0.2 }, { y: 0, scale: 1, duration: 1.25, ease: 'power2.out' }, T0);
+    tl.set(m, { autoAlpha: 1, filter: 'brightness(2.2) saturate(1.3)' }, T0);
+    tl.to(sim, { t: 2.6, duration: 2.6, ease: 'none', onUpdate: () => mush.render(sim.t) }, T0);
     tl.to(m, { filter: 'brightness(1) saturate(1)', duration: 1.1, ease: 'power1.out' }, T0);
     // 5 · el humo se disipa y aparece la diapositiva siguiente
-    tl.add(() => { reset(cur); activate(next); enter(next, 'zoom', 0.2); }, T0 + 1.1);
-    tl.to([sky, ground], { opacity: 0, duration: 0.7 }, T0 + 1.1);
-    tl.to(m, { opacity: 0, scale: 1.08, filter: 'blur(14px)', duration: 0.7, transformOrigin: '50% 80%', overwrite: 'auto' }, T0 + 1.1);
+    tl.add(() => { reset(cur); activate(next); enter(next, 'zoom', 0.2); }, T0 + 1.7);
+    tl.to([sky, ground], { opacity: 0, duration: 0.8 }, T0 + 1.7);
+    tl.to(m, { opacity: 0, filter: 'blur(12px)', duration: 0.9, overwrite: 'auto' }, T0 + 1.7);
     tl.add(() => [sky, ground, lines, m].forEach((e) => e.remove()));
     return tl;
   };
@@ -790,7 +900,7 @@
     const done = () => { if (token === goToken) busy = false; };
     const tl = (T[name] || T.fade)(cur, next);
     tl.eventCallback('onComplete', done);
-    setTimeout(done, 4000); // por si una animación no termina
+    setTimeout(done, 6000); // por si una animación no termina
   }
   let goToken = 0;
   function nextStep() {
