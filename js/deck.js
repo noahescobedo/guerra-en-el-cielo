@@ -114,31 +114,59 @@
         g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.35, t + dur * 0.45); g2.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         n.connect(bp); bp.connect(g2); out(g2);
       },
-      // zumbido de motor suave y largo (travesía de Sikorski); devuelve una función para cortarlo
+      // zumbido de avión suave y largo (travesía de Sikorski); devuelve una función para cortarlo
       drone(dur = 6, delay = 0, pan0 = 0.5, pan1 = -0.5) {
         if (!ok()) return null;
-        const t = now() + delay, end = t + dur;
-        const o1 = ac.createOscillator(), o2 = ac.createOscillator(), lp = ac.createBiquadFilter();
-        const am = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain(), g = ac.createGain(), kill = ac.createGain();
-        o1.type = o2.type = 'sawtooth';
-        o1.frequency.setValueAtTime(68, t); o1.frequency.setValueAtTime(68, end - 1.5); o1.frequency.linearRampToValueAtTime(56, end);
-        o2.frequency.setValueAtTime(68.7, t); o2.frequency.setValueAtTime(68.7, end - 1.5); o2.frequency.linearRampToValueAtTime(56.6, end);
-        lp.type = 'lowpass'; lp.frequency.value = 380;
-        lfo.frequency.value = 17; depth.gain.value = 0.25; am.gain.value = 0.75;
+        const t = now() + delay, end = t + dur, fall = end - 1.6;
+        const o = ac.createOscillator(), lp = ac.createBiquadFilter(), am = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain();
+        const wob = ac.createOscillator(), wobd = ac.createGain(), g = ac.createGain(), kill = ac.createGain();
+        // motor de pistón como engine(): diente de sierra con los golpes de los cilindros (AM) y un ligero vaivén
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(90, t); o.frequency.setValueAtTime(90, fall); o.frequency.linearRampToValueAtTime(72, end);
+        wob.frequency.value = 0.4; wobd.gain.value = 3; wob.connect(wobd); wobd.connect(o.frequency);
+        lfo.frequency.setValueAtTime(24, t); lfo.frequency.setValueAtTime(24, fall); lfo.frequency.linearRampToValueAtTime(19, end);
+        depth.gain.value = 0.45; am.gain.value = 0.55;
         lfo.connect(depth); depth.connect(am.gain);
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 1.5);
-        g.gain.setValueAtTime(0.07, end - 1.8); g.gain.exponentialRampToValueAtTime(0.0001, end);
-        o1.connect(lp); o2.connect(lp); lp.connect(am); am.connect(g); g.connect(kill);
+        lp.type = 'lowpass'; lp.frequency.value = 800;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 1.5);
+        g.gain.setValueAtTime(0.05, fall); g.gain.exponentialRampToValueAtTime(0.0001, end);
+        o.connect(lp); lp.connect(am); am.connect(g); g.connect(kill);
+        // aire de la hélice
+        const n = nsrc(t, dur + 0.1), bp = ac.createBiquadFilter(), g2 = ac.createGain();
+        bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = 0.7;
+        g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.03, t + 1.5);
+        g2.gain.setValueAtTime(0.03, fall); g2.gain.exponentialRampToValueAtTime(0.0001, end);
+        n.connect(bp); bp.connect(g2); g2.connect(kill);
         if (ac.createStereoPanner) {
           const p = ac.createStereoPanner(); p.pan.setValueAtTime(pan0, t); p.pan.linearRampToValueAtTime(pan1, end);
           kill.connect(p); p.connect(master);
         } else kill.connect(master);
-        [o1, o2, lfo].forEach((o) => { o.start(t); o.stop(end + 0.05); });
+        [o, lfo, wob].forEach((x) => { x.start(t); x.stop(end + 0.05); });
         return () => {
-          const n = now();
-          kill.gain.setTargetAtTime(0, n, 0.08);
-          [o1, o2, lfo].forEach((o) => { try { o.stop(n + 0.5); } catch (_) { /* ya parado */ } });
+          const k = now();
+          kill.gain.setTargetAtTime(0, k, 0.08);
+          [o, lfo, wob, n].forEach((x) => { try { x.stop(k + 0.5); } catch (_) { /* ya parado */ } });
         };
+      },
+      // silbido de algo que corta el aire al caer (bomba, misil, vórtice de juguete)
+      falling(dur = 2) {
+        if (!ok()) return; const t = now(), end = t + dur;
+        const o = ac.createOscillator(), am = ac.createGain(), trem = ac.createOscillator(), td = ac.createGain(), g = ac.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(1700, t); o.frequency.exponentialRampToValueAtTime(480, end);
+        trem.frequency.setValueAtTime(32, t); trem.frequency.linearRampToValueAtTime(18, end);
+        td.gain.value = 0.35; am.gain.value = 0.65;
+        trem.connect(td); td.connect(am.gain);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.1, t + 0.3);
+        g.gain.exponentialRampToValueAtTime(0.2, end - 0.05); g.gain.linearRampToValueAtTime(0.0001, end);
+        o.connect(am); am.connect(g); out(g);
+        const n = nsrc(t, dur), bp = ac.createBiquadFilter(), g2 = ac.createGain();
+        bp.type = 'bandpass'; bp.Q.value = 2.5;
+        bp.frequency.setValueAtTime(2600, t); bp.frequency.exponentialRampToValueAtTime(650, end);
+        g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.18, t + 0.35);
+        g2.gain.exponentialRampToValueAtTime(0.42, end - 0.05); g2.gain.linearRampToValueAtTime(0.0001, end);
+        n.connect(bp); bp.connect(g2); out(g2);
+        [o, trem].forEach((x) => { x.start(t); x.stop(end + 0.05); });
       },
       whoosh(dur = 0.9) {
         if (!ok()) return; const t = now();
@@ -282,6 +310,8 @@
       },
       embersAt(x, y, n = 20) { radial(x, y, n, { t: 'glow', v: [30, 220], ay: -80, drag: 0.8, life: [0.8, 2], size: [8, 20] }); },
       ring(x, y, color) { add({ x, y, t: 'ring', size: 10, grow: 2600, life: 0.7, color }); },
+      streak(x, y, vy = 0) { add({ x: x + rand(-6, 6), y, vx: rand(-25, 25), vy: vy * rand(0.85, 1.1), t: 'fog', size: rand(28, 52), grow: 110, life: rand(0.7, 1.1), fadeIn: 0.05, alpha: 1.3 }); },
+      rush(n = 10) { for (let i = 0; i < n; i++) add({ x: rand(-100, W + 100), y: H + rand(60, 500), vy: -rand(1900, 2700), t: 'fog', size: rand(220, 420), life: 1.1, fadeIn: 0.1, alpha: 1.1 }); },
       setAmbient(list) { ambient = (list || '').split(/\s+/).filter(Boolean); acc = {}; },
       clear() { P.length = 0; },
     };
@@ -656,6 +686,88 @@
     tl.to(sp, { scale: 2, opacity: 0, duration: 0.7, ease: 'power2.in' });
     tl.add(() => enter(next, 'zoom'), '<');
     tl.add(() => sp.remove());
+    return tl;
+  };
+  const BOMB = '<svg viewBox="0 0 140 300" width="150" aria-hidden="true"><defs><linearGradient id="nukeg" x1="0" x2="1">' +
+    '<stop offset="0" stop-color="#23261b"/><stop offset=".45" stop-color="#6f7352"/><stop offset="1" stop-color="#191b13"/></linearGradient></defs>' +
+    '<path d="M30 4 H110 V68 H30 Z M70 4 V68 M30 36 H110" fill="none" stroke="#4a4e38" stroke-width="7"/>' +
+    '<path d="M48 64 L56 112 H84 L92 64 Z" fill="#34372a"/>' +
+    '<ellipse cx="70" cy="200" rx="64" ry="96" fill="url(#nukeg)"/>' +
+    '<path d="M8 196 H132" stroke="rgba(0,0,0,.4)" stroke-width="3"/>' +
+    '<ellipse cx="48" cy="168" rx="9" ry="42" fill="rgba(255,255,255,.14)"/></svg>';
+  function mushroom(cx, g) {
+    const m = document.createElement('div');
+    m.className = 'mush';
+    const P = (x, y, s, c) => `<i class="puff ${c}" style="left:${Math.round(x - s / 2)}px;top:${Math.round(y - s / 2)}px;width:${Math.round(s)}px;height:${Math.round(s)}px"></i>`;
+    let base = '', stem = '', cap = '';
+    for (let i = 0; i <= 10; i++) { const k = i / 10; base += P(80 + k * 1040 + rand(-20, 20), 130 - Math.sin(k * Math.PI) * 40 + rand(-10, 10), rand(170, 250), i % 3 ? 'pd' : 'pm'); }
+    const sh = g - 450;
+    for (let i = 0; i <= 9; i++) { const k = i / 9; stem += P(130 + rand(-16, 16), sh * (1 - k), 150 + 80 * Math.abs(2 * k - 1), k > 0.3 && k < 0.8 ? 'pd' : 'pm'); }
+    for (let i = 0; i <= 11; i++) { const a = Math.PI * (1 + i / 11); cap += P(420 + 300 * Math.cos(a), 250 + 150 * Math.sin(a), rand(200, 260), Math.abs(i - 5.5) < 3 ? 'pl' : 'pm'); }
+    for (let i = 0; i < 8; i++) cap += P(420 + rand(-220, 220), 230 + rand(-70, 60), rand(170, 230), 'pm');
+    for (let i = 0; i <= 8; i++) cap += P(160 + i * 65, 305 + rand(-12, 12), rand(160, 210), 'pd');
+    cap += '<i class="core" style="left:200px;top:220px;width:440px;height:170px"></i>';
+    m.innerHTML = `<div class="m-base" style="left:${cx - 600}px;top:${g - 140}px;width:1200px;height:200px">${base}</div>` +
+      `<div class="m-stem" style="left:${cx - 130}px;top:450px;width:260px;height:${sh}px">${stem}</div>` +
+      `<div class="m-cap" style="left:${cx - 420}px;top:110px;width:840px;height:400px">${cap}</div>`;
+    return m;
+  }
+  // la bomba cae, la cámara la sigue y estalla en un hongo
+  T.nuke = (cur, next) => {
+    hook(cur, 'leave'); // corta antes los sonidos largos de la diapositiva (p. ej. el avión de Sikorski)
+    const G = 860, T0 = 2.05, tl = gsap.timeline();
+    const sky = document.createElement('div'), ground = document.createElement('div'), lines = document.createElement('div'), bomb = document.createElement('div');
+    sky.className = 'nuke-sky'; ground.className = 'nuke-ground'; lines.className = 'nuke-lines'; bomb.className = 'nuke-bomb';
+    let ls = '';
+    for (let i = 0; i < 34; i++) { const x = Math.round(rand(40, 1880)), y = Math.round(rand(0, 1080)), l = Math.round(rand(90, 300)); ls += `M${x} ${y}v${l}M${x} ${y + 1080}v${l}`; }
+    lines.innerHTML = `<svg width="1920" height="2160" viewBox="0 0 1920 2160"><path d="${ls}" stroke="rgba(235,225,205,.35)" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+    bomb.innerHTML = BOMB;
+    const m = mushroom(W / 2, G);
+    [sky, lines, ground, m, bomb].forEach((e) => layer.appendChild(e));
+    sky.style.clipPath = `inset(${H}px 0 0 0)`;
+    gsap.set(lines, { opacity: 0 }); gsap.set(ground, { y: H }); gsap.set(m, { autoAlpha: 0 });
+    gsap.set(bomb, { x: W / 2 - 75, y: -360 });
+    sfx.falling(T0);
+    let vy = -40;
+    const trail = () => fx.streak(gsap.getProperty(bomb, 'x') + 75, gsap.getProperty(bomb, 'y') + 8, vy);
+    gsap.ticker.add(trail);
+    // 1 · cae y todo sale despedido
+    tl.to(bomb, { y: 230, duration: 0.75, ease: 'power1.in' }, 0);
+    visibleEls(cur).forEach((el) => {
+      const p = center(el), dir = p.x < W / 2 ? -1 : 1;
+      tl.to(el, { x: dir * rand(1100, 1600), y: rand(-420, -160), rotation: dir * rand(20, 70), opacity: 0, filter: 'blur(6px)', duration: 0.55, ease: 'power2.in' },
+        0.08 + 0.55 * Math.min(1, Math.max(0, p.y / H)));
+    });
+    // 2 · la cámara la sigue: el cielo sube y la bomba deja rastro
+    tl.to(cur, { y: -H, duration: 0.55, ease: 'power2.in', onUpdate() { sky.style.clipPath = `inset(${Math.max(0, H + gsap.getProperty(cur, 'y'))}px 0 0 0)`; } }, 0.6);
+    tl.add(() => { vy = -950; shake(5, 1); }, 0.75);
+    tl.to(lines, { opacity: 1, duration: 0.2 }, 0.75);
+    tl.fromTo(lines, { y: 0 }, { y: -H, duration: 0.32, ease: 'none', repeat: 3 }, 0.75);
+    tl.to(bomb, { y: 260, x: '+=8', rotation: 2, duration: 0.25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 0.75);
+    [0.8, 1.05, 1.3, 1.55].forEach((t) => tl.add(() => fx.rush(10), t));
+    // 3 · aparece el suelo y la bomba llega
+    tl.add(() => { vy = -350; }, T0 - 0.32);
+    tl.to(lines, { opacity: 0, duration: 0.2 }, T0 - 0.32);
+    tl.to(ground, { y: G - 20, duration: 0.32, ease: 'power2.out' }, T0 - 0.32);
+    tl.to(bomb, { y: G - 317, x: W / 2 - 75, rotation: 0, duration: 0.32, ease: 'power2.in' }, T0 - 0.32);
+    // 4 · explosión y hongo
+    tl.add(() => {
+      gsap.ticker.remove(trail); bomb.remove();
+      sfx.boom(1); sfx.boom(0.85, 0.35); sfx.crackle(1.8, 110);
+      flash('#fff4dc', 1, 1.3); shake(44, 1.2);
+      fx.explosion(W / 2, G, 1.6); fx.embersAt(W / 2, G - 20, 40); fx.ring(W / 2, G, 'rgba(255,230,190,.9)');
+    }, T0);
+    const [mb, ms, mc] = ['.m-base', '.m-stem', '.m-cap'].map((s) => $(s, m));
+    tl.set(m, { autoAlpha: 1, filter: 'brightness(2.4) saturate(1.4)' }, T0);
+    tl.fromTo(mb, { scaleX: 0.1, scaleY: 0.3, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 1, ease: 'power3.out' }, T0);
+    tl.fromTo(ms, { scaleY: 0 }, { scaleY: 1, duration: 1.2, ease: 'power2.out' }, T0);
+    tl.fromTo(mc, { y: G - 360, scale: 0.2 }, { y: 0, scale: 1, duration: 1.25, ease: 'power2.out' }, T0);
+    tl.to(m, { filter: 'brightness(1) saturate(1)', duration: 1.1, ease: 'power1.out' }, T0);
+    // 5 · el humo se disipa y aparece la diapositiva siguiente
+    tl.add(() => { reset(cur); activate(next); enter(next, 'zoom', 0.2); }, T0 + 1.1);
+    tl.to([sky, ground], { opacity: 0, duration: 0.7 }, T0 + 1.1);
+    tl.to(m, { opacity: 0, scale: 1.08, filter: 'blur(14px)', duration: 0.7, transformOrigin: '50% 80%', overwrite: 'auto' }, T0 + 1.1);
+    tl.add(() => [sky, ground, lines, m].forEach((e) => e.remove()));
     return tl;
   };
 
