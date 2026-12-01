@@ -32,7 +32,13 @@
       <rect x="6" y="36" width="188" height="28" rx="8"/>
       <path d="M92 8 L108 8 L112 40 L106 150 L94 150 L88 40 Z"/>
       <rect x="62" y="132" width="76" height="14" rx="5"/>
-      <rect x="70" y="2" width="60" height="5" rx="2" opacity=".5"/>
+      <!-- hélice girando: vista desde arriba, la pala se acorta y se alarga -->
+      <rect x="66" y="3.2" width="68" height="2.6" rx="1.3" fill="#efe3c4" opacity=".3"/>
+      <g transform="translate(100 4.5)">
+        <rect x="-34" y="-2.5" width="68" height="5" rx="2.5">
+          <animateTransform attributeName="transform" type="scale" values="1 1;.7 1;.08 1;.7 1;1 1" dur=".14s" repeatCount="indefinite"/>
+        </rect>
+      </g>
     </symbol>
     <!-- zepelín (viewBox 0 0 600 150) -->
     <symbol id="sil-zep" viewBox="0 0 600 150">
